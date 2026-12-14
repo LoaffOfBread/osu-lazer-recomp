@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>browser</title>
+    <base href="/osu-lazer-recomp/" />
+    <link href="_framework/dotnet.w2q1kgpqou.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-uOF4Frr207SDW4Zei6ICq6n738dzeALZny4Z0TyZ+Zw=" />
+    <link rel="stylesheet" href="lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="browser.styles.css" rel="stylesheet" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.w3qd1tpl0e.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.amut56dizp.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.v2rwe8u38b.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.w2q1kgpqou.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/blazor.webassembly.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
+    "./_framework/blazor.webassembly.w3qd1tpl0e.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
+    "./_framework/dotnet.js": "sha256-uOF4Frr207SDW4Zei6ICq6n738dzeALZny4Z0TyZ+Zw=",
+    "./_framework/dotnet.native.amut56dizp.js": "sha256-vnLf8I33ageX4Wl2t6LbZjmdhlIB8Zo0NUMwzx9ZM5c=",
+    "./_framework/dotnet.native.js": "sha256-vnLf8I33ageX4Wl2t6LbZjmdhlIB8Zo0NUMwzx9ZM5c=",
+    "./_framework/dotnet.runtime.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U=",
+    "./_framework/dotnet.runtime.v2rwe8u38b.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U=",
+    "./_framework/dotnet.w2q1kgpqou.js": "sha256-uOF4Frr207SDW4Zei6ICq6n738dzeALZny4Z0TyZ+Zw="
+  }
+}</script>
+</head>
+
+<body>
+    <div id="app">
+        <svg class="loading-progress">
+            <circle r="40%" cx="50%" cy="50%" />
+            <circle r="40%" cx="50%" cy="50%" />
+        </svg>
+        <div class="loading-progress-text"></div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="." class="reload">Reload</a>
+        <span class="dismiss">🗙</span>
+    </div>
+    
+<script src="_framework/blazor.webassembly.w3qd1tpl0e.js"
+        autostart="false"></script>
+
+<script>
+Blazor.start({
+    loadBootResource: function(type, name, defaultUri, integrity) {
+        const filename = new URL(defaultUri, document.baseURI)
+            .pathname.split("/").pop();
+
+        if (filename !== "osu.Game.Resources.569uw9yksu.wasm") {
+            return undefined;
+        }
+
+        const chunks = ["osu.Game.Resources.569uw9yksu.wasm.part00", "osu.Game.Resources.569uw9yksu.wasm.part01", "osu.Game.Resources.569uw9yksu.wasm.part02", "osu.Game.Resources.569uw9yksu.wasm.part03", "osu.Game.Resources.569uw9yksu.wasm.part04", "osu.Game.Resources.569uw9yksu.wasm.part05"];
+
+        console.log("Loading split osu! resources...");
+
+        return Promise.all(chunks.map(async chunk => {
+            const url = new URL(
+                "_framework/" + chunk,
+                document.baseURI
+            );
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error(
+                    "Failed to load " + chunk
+                );
+            }
+
+            return response.arrayBuffer();
+        })).then(parts => {
+            const blob = new Blob(parts, {
+                type: "application/wasm"
+            });
+
+            console.log(
+                "Reassembled osu! resources:",
+                blob.size,
+                "bytes"
+            );
+
+            return new Response(blob, {
+                headers: {
+                    "Content-Type": "application/wasm"
+                }
+            });
+        });
+    }
+}).catch(console.error);
+</script>
+
+    <script src="js/osu-browser.js"></script>
+</body>
+
+</html>
